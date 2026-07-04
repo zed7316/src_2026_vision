@@ -51,8 +51,8 @@
 | `racing_obstacle_detection_yolo` | C++ | 基于 YOLOv5 的障碍物检测（锥桶、停车牌、二维码等） |
 | `racing_track_detection_resnet_go` | C++ | ResNet 赛道中心检测（前进模式） |
 | `racing_track_detection_resnet_back` | C++ | ResNet 赛道中心检测（倒车模式） |
-| `racing_track_detection_resnet_s` | C++ | ResNet 赛道中心检测（S 弯模式） |
-| `racing_track_detection_resnet_n` | C++ | ResNet 赛道中心检测（N 弯模式） |
+| `racing_track_detection_resnet_s` | C++ | ResNet 赛道中心检测 顺时针 |
+| `racing_track_detection_resnet_n` | C++ | ResNet 赛道中心检测逆时针 |
 | `qrcode` | C++ | 基于 zbar 的二维码识别（NV12 图像） |
 | `qrcode_1080p_720p` | Python | 基于 pyzbar 的二维码识别（JPEG 图像） |
 | `vision_language_model` | Python | 行人检测 + 视觉大模型（VLM）接口 |
