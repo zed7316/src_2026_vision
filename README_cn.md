@@ -229,10 +229,10 @@ YOLO 避障控制节点。
 | `/hbmem_img` | `HbmMsg1080P` | 共享内存 NV12 图像 |
 | `/jpeg_img` | `CompressedImage` | JPEG 图像 |
 | `/racing_obstacle_detection` | `PerceptionTargets` | YOLO 检测结果 |
-| `/racing_track_center_detection_go` | `PerceptionTargets` | 前进赛道中心 |
-| `/racing_track_center_detection_back` | `PerceptionTargets` | 后退赛道中心 |
-| `/racing_track_center_detection_s` | `PerceptionTargets` | S 弯赛道中心 |
-| `/racing_track_center_detection_n` | `PerceptionTargets` | N 弯赛道中心 |
+| `/racing_track_center_detection_go` | `PerceptionTargets` | go |
+| `/racing_track_center_detection_back` | `PerceptionTargets` | back |
+| `/racing_track_center_detection_s` | `PerceptionTargets` | 顺时针 |
+| `/racing_track_center_detection_n` | `PerceptionTargets` | 逆时针 |
 | `/qrcode_number` | `Int32` | 二维码识别结果 |
 | `/sign4return` | `Int32` | 模式切换信号 |
 
