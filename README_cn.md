@@ -15,23 +15,23 @@
               ▼                ▼                     ▼
      ┌──────────────┐  ┌──────────────┐  ┌──────────────────┐
      │ 二维码识别    │  │ YOLOv5障碍物 │  │ ResNet赛道检测    │
-     │ (zbar)       │  │ 检测         │  │ (前进/后退/S/N)  │
+     │              │  │ 检测         │  │ (前进)            │
      └──────┬───────┘  └──────┬───────┘  └────────┬─────────┘
             │                 │                    │
             ▼                 ▼                    ▼
      ┌──────────────┐  ┌──────────────┐  ┌──────────────────┐
      │/qrcode_number│  │/racing_      │  │/racing_track_    │
      │              │  │obstacle_     │  │center_detection_ │
-     │              │  │detection     │  │(go/back/s/n)     │
+     │              │  │detection     │  │(go)              │
      └──────┬───────┘  └──────┬───────┘  └────────┬─────────┘
-            │                 │                    │
-            ▼                 ▼                    ▼
-     ┌──────────────────────────────────────────────────────┐
+            │                 │                   │
+            ▼                 ▼                   ▼
+     ┌─────────────────────────────────────────────────────┐
      │                控制层 (Python/C++)                   │
      │ control_yolo   → /cmd_vel_yolo                      │
      │ control_resnet → /cmd_vel_resnet                    │
-     │ control_master → /cmd_vel (最终输出)                 │
-     └──────────────────────┬───────────────────────────────┘
+     │ control_master → /cmd_vel                           │
+     └──────────────────────┬──────────────────────────────┘
                             │
                             ▼
                      ┌──────────────┐
@@ -46,15 +46,10 @@
 
 | 软件包 | 语言 | 功能说明 |
 |---------|------|----------|
-| `control` | Python | 主控制器、循迹控制、基于 YOLO 的避障控制 |
 | `racing_control` | C++ | 底盘控制器（另一套实现），带障碍物过滤 |
 | `racing_obstacle_detection_yolo` | C++ | 基于 YOLOv5 的障碍物检测（锥桶、停车牌、二维码等） |
 | `racing_track_detection_resnet_go` | C++ | ResNet 赛道中心检测（前进模式） |
-| `racing_track_detection_resnet_back` | C++ | ResNet 赛道中心检测（倒车模式） |
-| `racing_track_detection_resnet_s` | C++ | ResNet 赛道中心检测 顺时针 |
-| `racing_track_detection_resnet_n` | C++ | ResNet 赛道中心检测逆时针 |
 | `qrcode` | C++ | 基于 zbar 的二维码识别（NV12 图像） |
-| `qrcode_1080p_720p` | Python | 基于 pyzbar 的二维码识别（JPEG 图像） |
 | `vision_language_model` | Python | 行人检测 + 视觉大模型（VLM）接口 |
 | `origincar` | 混合 | 小车底层驱动、消息定义及描述文件 |
 
@@ -70,9 +65,6 @@
 | `/jpeg_img` | `CompressedImage` | JPEG 图像 |
 | `/racing_obstacle_detection` | `PerceptionTargets` | YOLO 检测结果 |
 | `/racing_track_center_detection_go` | `PerceptionTargets` | go |
-| `/racing_track_center_detection_back` | `PerceptionTargets` | back |
-| `/racing_track_center_detection_s` | `PerceptionTargets` | 顺时针 |
-| `/racing_track_center_detection_n` | `PerceptionTargets` | 逆时针 |
 | `/qrcode_number` | `Int32` | 二维码识别结果 |
 | `/sign4return` | `Int32` | 模式切换信号 |
 
